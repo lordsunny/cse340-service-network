@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<main class="container page-content">
+  <section class="page-intro">
+    <p class="eyebrow">Community partners</p>
+    <h1><%= title %></h1>
+    <p>Meet organizations that represent different ways to strengthen and support our communities.</p>
+  </section>
+
+  <section class="organization-list" aria-label="Partner organizations">
+    <% if (organizations.length) { %>
+      <% organizations.forEach((organization) => { %>
+        <article class="organization-card">
+          <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
+          <div>
+            <h2><%= organization.name %></h2>
+            <p><%= organization.description %></p>
+            <a href="mailto:<%= organization.contact_email %>"><%= organization.contact_email %></a>
+          </div>
+        </article>
+      <% }); %>
+    <% } else { %>
+      <p>No organizations are currently available.</p>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
