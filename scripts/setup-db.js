@@ -1,11 +1,13 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
 import { Pool } from 'pg';
 if (!process.env.DB_URL || !/^postgres(?:ql)?:\/\//.test(process.env.DB_URL)) {
   console.error('Set DB_URL to your PostgreSQL connection URL in .env.');
   process.exit(1);
 }
-const pool = new Pool({ connectionString: process.env.DB_URL, ssl: process.env.DB_SSL === 'false' ? false : true, connectionTimeoutMillis: 10000 });
+const pool = new Pool({ connectionString: process.env.DB_URL, ssl: process.env.DB_SSL === 'false'
+    ? false
+    : { rejectUnauthorized: false }, connectionTimeoutMillis: 10000 });
 try {
   const { rows } = await pool.query("SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('organization','project','category','project_category')");
   if (rows.length) {
@@ -21,3 +23,4 @@ try {
   console.error('Setup failed:', error.code, error.message);
   process.exitCode = 1;
 } finally { await pool.end(); }
+

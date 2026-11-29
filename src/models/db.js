@@ -1,10 +1,12 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import { Pool } from 'pg';
 
 // Reuse PostgreSQL connections across requests. Render requires TLS externally.
 const pool = new Pool({
   connectionString: process.env.DB_URL,
-  ssl: process.env.DB_SSL === 'false' ? false : true,
+  ssl: process.env.DB_SSL === 'false'
+    ? false
+    : { rejectUnauthorized: false },
   connectionTimeoutMillis: 10000,
 });
 
@@ -41,3 +43,4 @@ const testConnection = async () => {
 };
 
 export { db as default, testConnection };
+
