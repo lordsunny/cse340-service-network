@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<main class="container page-content">
+  <section class="page-intro">
+    <p class="eyebrow">Take part</p>
+    <h1><%= title %></h1>
+    <p>Explore service opportunities and consider how your time and talents can help.</p>
+  </section>
+
+  <section class="card-grid project-grid">
+    <% if (projects.length) { %>
+      <% projects.forEach((project) => { %>
+        <article class="info-card project-card">
+          <span class="tag">
+            <%= project.categories && project.categories.length
+              ? project.categories.join(' · ')
+              : 'Service Project' %>
+          </span>
+          <h2><%= project.project_date %>: <%= project.title %> (<em><%= project.organization_name %></em>)</h2>
+          <p><%= project.description %></p>
+          <p class="project-meta"><strong>Location:</strong> <%= project.location %></p>
+        </article>
+      <% }); %>
+    <% } else { %>
+      <p>No service projects are currently available.</p>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
