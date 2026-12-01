@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<main class="container page-content">
+  <p><a href="/organizations">← All organizations</a></p>
+  <section class="page-intro"><p class="eyebrow">Community partner</p><h1><%= organizationDetails.name %></h1></section>
+  <article class="organization-card">
+    <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo">
+    <div><h2>About this organization</h2><p><%= organizationDetails.description %></p><p>Contact: <a href="mailto:<%= organizationDetails.contact_email %>"><%= organizationDetails.contact_email %></a></p></div>
+  </article>
+  <section class="detail-section"><h2>Service projects</h2>
+    <%- include('partials/project-list', { projects }) %>
+  </section>
+</main>
+<%- include('partials/footer') %>

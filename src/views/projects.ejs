@@ -5,6 +5,11 @@
     <p class="eyebrow">Take part</p>
     <h1><%= title %></h1>
     <p>Explore service opportunities and consider how your time and talents can help.</p>
+    <% if (showAll) { %>
+      <p><a href="/projects">View the next five upcoming projects</a></p>
+    <% } else { %>
+      <p><a href="/projects/all">View all service projects</a></p>
+    <% } %>
   </section>
 
   <section class="card-grid project-grid">
@@ -12,7 +17,9 @@
       <% projects.forEach((project) => { %>
         <article class="info-card project-card">
           <span class="tag">Service Project</span>
-          <h2><%= project.project_date %>: <%= project.title %> (<em><%= project.organization_name %></em>)</h2>
+          <h2><a href="/project/<%= project.project_id %>"><%= project.title %></a></h2>
+          <p><strong>Partner:</strong> <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
+          <p><strong>Date:</strong> <%= project.project_date %></p>
           <p><%= project.description %></p>
           <p class="project-meta"><strong>Location:</strong> <%= project.location %></p>
         </article>
