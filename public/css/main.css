@@ -517,3 +517,9 @@ h3 {
 .edit-form button { font: inherit; font-weight: 700; background: #174b68; color: white; border: 0; border-radius: 6px; padding: 12px; cursor: pointer; }
 
 .flash-message{padding:1rem;background:#e5f5e9;color:#174a2a;border:1px solid #79b88c;border-radius:.5rem}.form-errors{color:#8b2020;background:#fff1f1;padding:1rem 2rem}.edit-form fieldset{border:1px solid #84939e;padding:1rem}.edit-form .category-choice{display:flex;align-items:center;gap:.6rem;padding:.4rem}.edit-form .category-choice input{width:auto;min-height:auto}.edit-form :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.auth-card {max-width: 34rem; margin-inline:auto;}
+.auth-card form {display:grid;gap:.75rem;}
+.users-table {overflow-x:auto;}
+.users-table table {width:100%;border-collapse:collapse;text-align:left;}
+.users-table caption {text-align:left;font-weight:600;padding:.75rem 0;}
+.users-table th,.users-table td {padding:.85rem;border-bottom:1px solid #d0d5db;overflow-wrap:anywhere;}

@@ -3,6 +3,8 @@ import 'dotenv/config';
 
 // Import Express and path utilities.
 import express from 'express';
+import session from 'express-session';
+import {randomBytes} from 'node:crypto';
 import { fileURLToPath } from 'url';
 import path from 'path';
 
@@ -31,7 +33,15 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 
 app.set('trust proxy', 1);
+if (NODE_ENV === 'production' && !process.env.SESSION_SECRET) throw new Error('SESSION_SECRET is required in production');
+app.use(session({name:'sn_session',secret:process.env.SESSION_SECRET || randomBytes(32).toString('hex'),resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:NODE_ENV==='production',maxAge:3600000}}));
 app.use(flash);
+app.use((req,res,next)=>{
+  res.locals.user=req.session.user || null;
+  res.locals.isLoggedIn=Boolean(res.locals.user);
+  res.locals.NODE_ENV=NODE_ENV;
+  next();
+});
 app.use(router);
 
 // Friendly 404 response.

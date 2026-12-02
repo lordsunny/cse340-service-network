@@ -64,6 +64,7 @@
       <a class="button button-light" href="/projects">Find a project</a>
     </div>
   </section>
+<% if(isLoggedIn) { %><p><a href="/dashboard">My Dashboard</a></p><% } %>
 </main>
 
 <%- include('partials/footer') %>

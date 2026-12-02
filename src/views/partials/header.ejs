@@ -20,6 +20,11 @@
         <a href="/projects">Projects</a>
         <a href="/categories">Categories</a>
         <a href="/volunteers">Volunteers</a>
+      <% if (isLoggedIn) { %>
+          <a href="/dashboard">Dashboard</a><a href="/logout">Logout</a>
+        <% } else { %>
+          <a href="/register">Register</a><a href="/login">Login</a>
+        <% } %>
       </nav>
     </div>
   </header>

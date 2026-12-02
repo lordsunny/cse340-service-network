@@ -5,14 +5,14 @@
     <p class="eyebrow">Explore causes</p>
     <h1><%= title %></h1>
     <p>Choose an area of service that interests you. Each category offers a different way to contribute.</p>
-  <p><a href="/new-category">Create New Category</a></p></section>
+  <p><% if (user && user.role_name === 'admin') { %><a href="/new-category">Create New Category</a><% } %></p></section>
 
   <section class="card-grid">
     <% if (categories.length) { %>
       <% categories.forEach((category) => { %>
         <article class="info-card category-card">
           <span class="category-symbol" aria-hidden="true">♡</span>
-          <h2><%= category.name %></h2><p><a href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
+          <h2><%= category.name %></h2><p><% if (user && user.role_name === 'admin') { %><a href="/edit-category/<%= category.category_id %>">Edit Category</a><% } %></p>
         </article>
       <% }); %>
     <% } else { %>

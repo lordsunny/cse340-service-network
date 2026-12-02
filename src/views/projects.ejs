@@ -5,7 +5,7 @@
     <p class="eyebrow">Take part</p>
     <h1><%= title %></h1>
     <p>Explore service opportunities and consider how your time and talents can help.</p>
-  <p><a href="/new-project">Create New Service Project</a></p></section>
+  <p><% if (user && user.role_name === 'admin') { %><a href="/new-project">Create New Service Project</a><% } %></p></section>
 
   <section class="card-grid project-grid">
     <% if (projects.length) { %>
