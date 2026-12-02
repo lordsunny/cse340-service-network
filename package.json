@@ -12,7 +12,8 @@
     "db:migrate:w04": "node scripts/migrate-w04.js",
     "db:migrate:w05": "node scripts/migrate-w05.js",
     "db:seed:admin": "node scripts/seed-admin.js",
-    "test": "node --test"
+    "test": "node --test",
+    "db:migrate:w06": "node scripts/migrate-w06.js"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

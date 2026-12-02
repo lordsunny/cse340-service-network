@@ -1,3 +1,22 @@
 <%- include('partials/header') %>
-<main class="container page-content"><section class="page-intro"><p class="eyebrow">Your account</p><h1>Dashboard</h1><p>Welcome, <%= name %>.</p></section><section class="info-card"><h2>Account details</h2><p>Name: <%= name %></p><p>Email: <%= email %></p><p>Role: <%= role_name %></p></section><% if(user && user.role_name==='admin') { %><section class="info-card"><h2>Administration</h2><p>Review registered accounts and their assigned roles.</p><a href="/users">View Registered Users</a></section><% } %></main>
+<main class="container page-content"><section class="page-intro"><p class="eyebrow">Your account</p><h1>Dashboard</h1><p>Welcome, <%= name %>.</p></section><section class="info-card"><h2>Account details</h2><p>Name: <%= name %></p><p>Email: <%= email %></p><p>Role: <%= role_name %></p></section><% if(user && user.role_name==='admin') { %><section class="info-card"><h2>Administration</h2><p>Review registered accounts and their assigned roles.</p><a href="/users">View Registered Users</a></section><% } %><section class="info-card volunteer-panel">
+  <h2>My volunteer projects</h2>
+  <% if (volunteerProjects.length === 0) { %>
+    <p>You have not signed up for any projects yet.</p>
+  <% } else { %>
+    <ul class="volunteer-list">
+      <% volunteerProjects.forEach(project => { %>
+        <li>
+          <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+          <p><%= project.organization_name %> · <%= project.location %> · <%= project.project_date %></p>
+          <form method="post" action="/project/<%= project.project_id %>/unvolunteer">
+            <input type="hidden" name="returnTo" value="dashboard">
+            <button class="volunteer-button" type="submit">Remove my signup</button>
+          </form>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+  <p><a href="/projects">Explore service projects</a></p>
+</section></main>
 <%- include('partials/footer') %>

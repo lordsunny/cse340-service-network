@@ -7,6 +7,21 @@
     <p><strong>Location:</strong> <%= project.location %></p>
     <p><strong>Date:</strong> <%= project.project_date %></p>
     <h2>Categories</h2><% if(categories.length) { %><ul><% categories.forEach(category=>{ %><li><%= category.name %></li><% }); %></ul><% } else { %><p>No categories assigned.</p><% } %><p><% if (user && user.role_name === 'admin') { %><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a><% } %></p><p><% if (user && user.role_name === 'admin') { %><a href="/edit-project/<%= project.project_id %>">Edit Project</a><% } %></p>
+    <% if (user) { %>
+      <section class="volunteer-panel">
+        <h2>Volunteer</h2>
+        <% if (volunteering) { %>
+          <p role="status">You are volunteering for this project.</p>
+          <form method="post" action="/project/<%= project.project_id %>/unvolunteer">
+            <button class="volunteer-button" type="submit">Remove my signup</button>
+          </form>
+        <% } else { %>
+          <form method="post" action="/project/<%= project.project_id %>/volunteer">
+            <button class="volunteer-button" type="submit">Volunteer for this project</button>
+          </form>
+        <% } %>
+      </section>
+    <% } %>
     <a href="/projects">Back to projects</a>
   </article>
 </main>

@@ -4,6 +4,7 @@ import * as projects from './controllers/projects.js';
 import * as categories from './controllers/categories.js';
 import {showHome,showVolunteers} from './controllers/pages.js';
 import * as users from './controllers/users.js';
+import * as volunteers from './controllers/volunteers.js';
 const router=Router();
 router.get('/register',users.showUserRegistrationForm);
 router.post('/register',users.processUserRegistrationForm);
@@ -21,6 +22,8 @@ router.get('/edit-organization/:id',users.requireLogin,users.requireRole('admin'
 router.post('/edit-organization/:id',users.requireLogin,users.requireRole('admin'),organizations.processEditOrganizationForm);
 router.get('/projects',projects.showProjects);
 router.get('/project/:id',projects.showProjectDetails);
+router.post('/project/:id/volunteer',users.requireLogin,volunteers.processVolunteerSignup);
+router.post('/project/:id/unvolunteer',users.requireLogin,volunteers.processVolunteerRemoval);
 router.get('/new-project',users.requireLogin,users.requireRole('admin'),projects.showNewProjectForm);
 router.post('/new-project',users.requireLogin,users.requireRole('admin'),projects.processNewProjectForm);
 router.get('/edit-project/:id',users.requireLogin,users.requireRole('admin'),projects.showEditProjectForm);

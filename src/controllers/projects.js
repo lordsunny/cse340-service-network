@@ -1,3 +1,4 @@
+import {isVolunteer} from '../models/volunteers.js';
 import { getCategoriesByServiceProjectId } from '../models/categories.js';
 import { getProjectDetails, updateProject, createProject, getAllProjects } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
@@ -10,7 +11,8 @@ export const showProjectDetails = async (req, res, next) => {
     if (!validId(req.params.id)) return notFound(res);
     const project = await getProjectDetails(req.params.id);
     if (!project) return notFound(res);
-    res.render('project-details', { title: project.title, project, categories: await getCategoriesByServiceProjectId(req.params.id) });
+    const volunteering = req.session?.user ? await isVolunteer(req.session.user.user_id, req.params.id) : false;
+    res.render('project-details', { title: project.title, project, volunteering, categories: await getCategoriesByServiceProjectId(req.params.id) });
   } catch (error) { next(error); }
 };
 
