@@ -1,17 +1,9 @@
-import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
-import { getProjectsByOrganizationId } from '../models/projects.js';
-import { getValidId, notFound } from './errors.js';
-
-const showOrganizationsPage = async (req, res) => {
-  const organizations = await getAllOrganizations();
-  res.render('organizations', { title: 'Our Partner Organizations', organizations });
-};
-
-const showOrganizationDetailsPage = async (req, res) => {
-  const organizationId = getValidId(req.params.id);
-  const organizationDetails = await getOrganizationDetails(organizationId);
-  if (!organizationDetails) throw notFound('Organization not found.');
-  const projects = await getProjectsByOrganizationId(organizationId);
-  res.render('organization', { title: organizationDetails.name, organizationDetails, projects });
-};
-export { showOrganizationsPage, showOrganizationDetailsPage };
+import {getAllOrganizations,getOrganizationDetails,createOrganization,updateOrganization} from '../models/organizations.js';
+import {validId,field,notFound,validateName} from './forms.js';
+export async function showOrganizations(req,res,next) { try { res.render('organizations',{title:'Organizations',organizations:await getAllOrganizations()}); } catch(error) {next(error);} }
+function renderForm(res,record,editing,errors=[]) { return res.status(errors.length?400:200).render(editing?'edit-organization':'new-organization',{title:editing?'Edit Organization':'Create New Organization',record,editing,errors}); }
+export function showNewOrganizationForm(req,res) { return renderForm(res,{name:'',description:'',contact_email:'',logo_filename:'cse340-service-network.png'},false); }
+export async function showEditOrganizationForm(req,res,next) { try { if(!validId(req.params.id)) return notFound(res); const record=await getOrganizationDetails(req.params.id); if(!record) return notFound(res); return renderForm(res,record,true); } catch(error) {next(error);} }
+async function processForm(req,res,next,editing) { try { if(editing && (!validId(req.params.id)||!await getOrganizationDetails(req.params.id))) return notFound(res); const record={name:field(req.body,'name'),description:field(req.body,'description'),contact_email:field(req.body,'contact_email'),logo_filename:field(req.body,'logo_filename') || 'cse340-service-network.png',organization_id:req.params.id}; const errors=validateName(record.name,150);if(!record.description) errors.push('Description is required.'); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.contact_email)||record.contact_email.length>255) errors.push('Enter a valid email.'); if(!/^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|svg|webp)$/i.test(record.logo_filename)||record.logo_filename.length>255) errors.push('Enter a valid image filename.'); if(errors.length) return renderForm(res,record,editing,errors); try { if(editing) await updateOrganization(req.params.id,record); else await createOrganization(record); } catch(error) { if(error.code==='23505') return renderForm(res,record,editing,['This name already exists.']); throw error; } req.flash('success',editing?'Organization updated successfully.':'Organization created successfully.'); res.redirect(303,'/organizations'); } catch(error) {next(error);} }
+export const processNewOrganizationForm=(req,res,next)=>processForm(req,res,next,false);
+export const processEditOrganizationForm=(req,res,next)=>processForm(req,res,next,true);

@@ -13,7 +13,7 @@ CREATE TABLE public.organization (
 
 CREATE TABLE public.category (
     category_id SERIAL PRIMARY KEY,
-    name VARCHAR(80) NOT NULL UNIQUE
+    name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE public.project (
@@ -49,7 +49,7 @@ CREATE TABLE public.project_category (
 );
 
 INSERT INTO public.organization (name, description, contact_email, logo_filename) VALUES
-('BrightFuture Builders', 'A nonprofit focused on improving community infrastructure through sustainable construction projects.', 'info@brightfuturebuilders.org', 'brightfuture-logo.png'),
+('BrightFuture Builders', 'A nonprofit focused on improving community infrastructure through sustainable construction projects.', 'info@brightfuture.org', 'brightfuture-logo.png'),
 ('GreenHarvest Growers', 'An urban farming collective promoting food sustainability and education in local neighborhoods.', 'contact@greenharvest.org', 'greenharvest-logo.png'),
 ('UnityServe Volunteers', 'A volunteer coordination group supporting local charities and service initiatives.', 'hello@unityserve.org', 'unityserve-logo.png');
 

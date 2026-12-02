@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<main class="container page-content">
+  <h1><%= title %></h1>
+  <% if (errors.length) { %>
+    <ul role="alert"><% errors.forEach(error => { %><li><%= error %></li><% }); %></ul>
+  <% } %>
+  <form class="info-card edit-form" action="/edit-project/<%= project.project_id %>" method="post">
+    <label for="title">Project title</label>
+    <input id="title" name="title" required minlength="3" maxlength="150" value="<%= project.title %>">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" required rows="5"><%= project.description %></textarea>
+    <label for="location">Location</label>
+    <input id="location" name="location" required maxlength="180" value="<%= project.location %>">
+    <label for="project_date">Project date</label>
+    <input type="date" id="project_date" name="project_date" required value="<%= project.project_date %>">
+    <label for="organization_id">Organization</label>
+    <select id="organization_id" name="organization_id" required>
+      <option value="">Select an organization</option>
+      <% organizations.forEach(org => { %>
+        <option value="<%= org.organization_id %>" <%= String(org.organization_id) === String(project.organization_id) ? 'selected' : '' %>><%= org.name %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Save changes</button>
+    <a href="/project/<%= project.project_id %>">Cancel</a>
+  </form>
+</main>
+<%- include('partials/footer') %>

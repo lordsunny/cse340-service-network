@@ -1,9 +1,0 @@
-<% if (projects.length) { %>
-  <ul class="detail-list">
-    <% projects.forEach(project => { %>
-      <li><a href="/project/<%= project.project_id %>"><%= project.title %></a><span><%= project.project_date %> · <%= project.location %></span></li>
-    <% }); %>
-  </ul>
-<% } else { %>
-  <p>No service projects are currently available.</p>
-<% } %>

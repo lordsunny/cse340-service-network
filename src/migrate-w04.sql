@@ -1,0 +1,1 @@
+ALTER TABLE public.category ALTER COLUMN name TYPE VARCHAR(100);

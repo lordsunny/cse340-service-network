@@ -1,0 +1,6 @@
+<%- include('partials/header') %>
+<main class="container page-content"><h1><%= title %></h1>
+<%- include('partials/form-errors') %>
+<form class="info-card edit-form" method="post" action="/edit-category/<%= record.category_id %>">
+<label for="name">Name</label><input id="name" name="name" required maxlength="100" value="<%= record.name %>">
+<button type="submit">Save category</button><a href="/categories">Cancel</a></form></main><%- include('partials/footer') %>

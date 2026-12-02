@@ -9,7 +9,7 @@ try {
   const missing = await db.query(`SELECT p.project_id FROM public.project p WHERE NOT EXISTS (SELECT 1 FROM public.project_category pc WHERE pc.project_id = p.project_id)`);
   console.table(counts.rows);
   console.log({ organizations: organizations.length, projects: projects.length, categories: categories.length, uncategorized: missing.rowCount });
-  if (organizations.length < 3 || projects.length < 15 || categories.length < 3 || counts.rows.some(r => r.projects < 5) || missing.rowCount) throw new Error('Database does not meet W02 minimum counts.');
+  if (organizations.length < 3 || projects.length < 15 || categories.length < 4 || counts.rows.some(r => r.projects < 5) || missing.rowCount) throw new Error('Database does not meet W02 minimum counts.');
   console.log('W02 database checks passed.');
 } catch (error) {
   console.error('Database check failed:', error.code, error.message);

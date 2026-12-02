@@ -1,17 +1,15 @@
-import { getAllCategories, getCategoryDetails } from '../models/categories.js';
-import { getProjectsByCategoryId } from '../models/projects.js';
-import { getValidId, notFound } from './errors.js';
+import {getCategoriesByServiceProjectId,updateCategoryAssignments} from '../models/categories.js';
+import {getProjectDetails} from '../models/projects.js';
+import {getAllCategories,getCategoryDetails,createCategory,updateCategory} from '../models/categories.js';
+import {validId,field,notFound,validateName} from './forms.js';
+export async function showCategories(req,res,next) { try { res.render('categories',{title:'Categories',categories:await getAllCategories()}); } catch(error) {next(error);} }
+function renderForm(res,record,editing,errors=[]) { return res.status(errors.length?400:200).render(editing?'edit-category':'new-category',{title:editing?'Edit Category':'Create New Category',record,editing,errors}); }
+export function showNewCategoryForm(req,res) { return renderForm(res,{name:''},false); }
+export async function showEditCategoryForm(req,res,next) { try { if(!validId(req.params.id)) return notFound(res); const record=await getCategoryDetails(req.params.id); if(!record) return notFound(res); return renderForm(res,record,true); } catch(error) {next(error);} }
+async function processForm(req,res,next,editing) { try { if(editing && (!validId(req.params.id)||!await getCategoryDetails(req.params.id))) return notFound(res); const record={name:field(req.body,'name'),category_id:req.params.id}; const errors=validateName(record.name,100); if(errors.length) return renderForm(res,record,editing,errors); try { if(editing) await updateCategory(req.params.id,record); else await createCategory(record); } catch(error) { if(error.code==='23505') return renderForm(res,record,editing,['This name already exists.']); throw error; } req.flash('success',editing?'Category updated successfully.':'Category created successfully.'); res.redirect(303,'/categories'); } catch(error) {next(error);} }
+export const processNewCategoryForm=(req,res,next)=>processForm(req,res,next,false);
+export const processEditCategoryForm=(req,res,next)=>processForm(req,res,next,true);
 
-const showCategoriesPage = async (req, res) => {
-  const categories = await getAllCategories();
-  res.render('categories', { title: 'Service Categories', categories });
-};
-
-const showCategoryDetailsPage = async (req, res) => {
-  const categoryId = getValidId(req.params.id);
-  const category = await getCategoryDetails(categoryId);
-  if (!category) throw notFound('Category not found.');
-  const projects = await getProjectsByCategoryId(categoryId);
-  res.render('category', { title: category.name, category, projects });
-};
-export { showCategoriesPage, showCategoryDetailsPage };
+async function assignmentForm(req,res,next,save) { try { const projectId=req.params.projectId; if(!validId(projectId)) return notFound(res); const projectDetails=await getProjectDetails(projectId); if(!projectDetails) return notFound(res); const categories=await getAllCategories(); const assignedCategories=await getCategoriesByServiceProjectId(projectId); const data={title:'Assign Categories to Project',projectId,projectDetails,categories,assignedCategories,errors:[]}; if(!save) return res.render('assign-categories',data); const raw=req.body.categoryIds; const ids=[...new Set(raw===undefined?[]:Array.isArray(raw)?raw:[raw])]; if(ids.some(id=>!validId(id)||!categories.some(c=>String(c.category_id)===String(id)))) return res.status(400).render('assign-categories',{...data,errors:['Choose valid categories.']}); await updateCategoryAssignments(projectId,ids); req.flash('success','Categories updated successfully.'); res.redirect(303,`/project/${projectId}`); } catch(error) { next(error); } }
+export const showAssignCategoriesForm=(req,res,next)=>assignmentForm(req,res,next,false);
+export const processAssignCategoriesForm=(req,res,next)=>assignmentForm(req,res,next,true);

@@ -1,9 +1,0 @@
-<%- include('partials/header') %>
-<main class="container page-content">
-  <p><a href="/categories">← All categories</a></p>
-  <section class="page-intro"><p class="eyebrow">Service category</p><h1><%= category.name %></h1><p>Explore all service projects associated with this category.</p></section>
-  <section class="detail-section"><h2>Service projects</h2>
-    <%- include('partials/project-list', { projects }) %>
-  </section>
-</main>
-<%- include('partials/footer') %>

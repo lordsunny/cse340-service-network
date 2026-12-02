@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<main class="container page-content"><h1><%= title %></h1>
+<%- include('partials/form-errors') %>
+<form class="info-card edit-form" method="post" action="/new-organization">
+<label for="name">Name</label><input id="name" name="name" required minlength="3" maxlength="150" value="<%= record.name %>">
+<label for="description">Description</label><textarea id="description" name="description" required><%= record.description %></textarea>
+<label for="contact_email">Contact email</label><input id="contact_email" name="contact_email" type="email" required maxlength="255" value="<%= record.contact_email %>">
+<label for="logo_filename">Logo filename (optional)</label><input id="logo_filename" name="logo_filename" maxlength="255" value="<%= record.logo_filename %>">
+<button type="submit">Save organization</button><a href="/organizations">Cancel</a></form></main><%- include('partials/footer') %>

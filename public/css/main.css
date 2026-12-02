@@ -511,18 +511,9 @@ h3 {
   }
 }
 
-/* Week 03 detail pages and keyboard-accessible linked categories */
-.detail-section { margin-top: 32px; }
-.detail-card { max-width: 780px; }
-.detail-fields { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 12px 20px; margin: 0 0 28px; }
-.detail-fields dt { font-weight: 700; color: var(--navy); }
-.detail-fields dd { margin: 0; overflow-wrap: anywhere; }
-.detail-list { list-style: none; padding: 0; display: grid; gap: 12px; }
-.detail-list li { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
-.detail-list a { display: inline-block; font-weight: 700; }
-.detail-list span { display: block; color: var(--muted); }
-.category-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.category-tags .category-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; font-size: 0.95rem; border: 1px solid #aac9e0; text-decoration: underline; }
-.category-link:hover { background: #d6e9f7; }
-.info-card h2 a, .organization-card h2 a, .detail-fields a { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 560px) { .detail-fields { grid-template-columns: 1fr; gap: 4px; } .detail-fields dd { margin-bottom: 10px; } }
+.edit-form { display: grid; gap: 12px; max-width: 720px; margin-top: 24px; }
+.edit-form label { font-weight: 700; }
+.edit-form input, .edit-form textarea, .edit-form select { font: inherit; padding: 12px; border: 1px solid #a0aec0; border-radius: 6px; width: 100%; box-sizing: border-box; }
+.edit-form button { font: inherit; font-weight: 700; background: #174b68; color: white; border: 0; border-radius: 6px; padding: 12px; cursor: pointer; }
+
+.flash-message{padding:1rem;background:#e5f5e9;color:#174a2a;border:1px solid #79b88c;border-radius:.5rem}.form-errors{color:#8b2020;background:#fff1f1;padding:1rem 2rem}.edit-form fieldset{border:1px solid #84939e;padding:1rem}.edit-form .category-choice{display:flex;align-items:center;gap:.6rem;padding:.4rem}.edit-form .category-choice input{width:auto;min-height:auto}.edit-form :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
