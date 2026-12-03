@@ -1,3 +1,4 @@
+import {formErrors} from '../middleware/validation.js';
 import {isVolunteer} from '../models/volunteers.js';
 import { getCategoriesByServiceProjectId } from '../models/categories.js';
 import { getProjectDetails, updateProject, createProject, getAllProjects } from '../models/projects.js';
@@ -34,7 +35,7 @@ const processProjectForm = async (req, res, next, editing) => {
     const organizations = await getAllOrganizations();
     const field = name => typeof req.body[name] === 'string' ? req.body[name].trim() : '';
     const project = { project_id: existing.project_id, title: field('title'), description: field('description'), location: field('location'), project_date: field('project_date'), organization_id: field('organization_id') };
-    const errors = [];
+    const errors = formErrors(req);
     if (project.title.length < 3 || project.title.length > 150) errors.push('Title must be 3–150 characters.');
     if (!project.description) errors.push('Description is required.');
     if (!project.location || project.location.length > 180) errors.push('Location must be 1–180 characters.');
@@ -50,5 +51,5 @@ const processProjectForm = async (req, res, next, editing) => {
 
 export const processEditProjectForm=(req,res,next)=>processProjectForm(req,res,next,true);
 export const processNewProjectForm=(req,res,next)=>processProjectForm(req,res,next,false);
-export async function showNewProjectForm(req,res,next) { try { res.render('new-project',{title:'Create New Service Project',project:{title:'',description:'',location:'',project_date:'',organization_id:''},organizations:await getAllOrganizations(),errors:[]}); } catch(error) { next(error); } }
-export async function showProjects(req,res,next) { try { res.render('projects',{title:'Service Projects',projects:await getAllProjects()}); } catch(error) { next(error); } }
+export const showNewProjectForm = async (req,res,next) => { try { res.render('new-project',{title:'Create New Service Project',project:{title:'',description:'',location:'',project_date:'',organization_id:''},organizations:await getAllOrganizations(),errors:[]}); } catch(error) { next(error); } }
+export const showProjects = async (req,res,next) => { try { res.render('projects',{title:'Service Projects',projects:await getAllProjects()}); } catch(error) { next(error); } }

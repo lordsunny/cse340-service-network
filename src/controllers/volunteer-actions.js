@@ -1,5 +1,5 @@
 // Dependency injection keeps the request handlers independently testable.
-export function createVolunteerHandlers({getProjectDetails, addVolunteer, removeVolunteer}) {
+export const createVolunteerHandlers = ({getProjectDetails, addVolunteer, removeVolunteer}) => {
     const validId = value => /^\d+$/.test(String(value)) && Number(value) > 0 && Number(value) <= 2147483647;
     const change = joining => async (req, res, next) => {
         try {

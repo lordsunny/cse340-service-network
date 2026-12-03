@@ -35,4 +35,4 @@ const updateProject = async (id, { title, description, location, project_date, o
 
 export { getAllProjects, getProjectDetails, updateProject };
 
-export async function createProject({title,description,location,project_date,organization_id}) { return (await db.query('INSERT INTO public.project(title,description,location,project_date,organization_id) VALUES($1,$2,$3,$4,$5) RETURNING project_id',[title,description,location,project_date,organization_id])).rows[0]; }
+export const createProject = async ({title,description,location,project_date,organization_id}) => { return (await db.query('INSERT INTO public.project(title,description,location,project_date,organization_id) VALUES($1,$2,$3,$4,$5) RETURNING project_id',[title,description,location,project_date,organization_id])).rows[0]; }
